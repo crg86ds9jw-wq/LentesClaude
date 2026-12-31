@@ -49,15 +49,15 @@
 		<string>processing</string>
 		<string>bluetooth-central</string>
 		<string>bluetooth-peripheral</string>
+		<string>external-accessory</string>
 		<string>audio</string>
 	</array>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Se usa para conectar con tus lentes.</string>
-	<key>NSLocalNetworkUsageDescription</key>
-	<string>El video de los lentes llega al iPhone por Wi-Fi.</string>
-	<key>NSBonjourServices</key>
+	<!-- Video por Bluetooth clásico: no requiere la cuenta de pago de Apple. -->
+	<key>UISupportedExternalAccessoryProtocols</key>
 	<array>
-		<string>_bonjour._tcp</string>
+		<string>com.meta.ar.wearable</string>
 	</array>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Se usa para escuchar tus preguntas con el micrófono de los lentes.</string>

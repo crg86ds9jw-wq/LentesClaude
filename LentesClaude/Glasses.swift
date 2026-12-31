@@ -163,7 +163,8 @@ final class Glasses {
       }
       guard session === self.session, session.state == .started, camera == nil else { return }
 
-      let config = StreamConfiguration(videoCodec: .raw, resolution: .high, frameRate: 15)
+      // El video viaja por Bluetooth, con poco ancho de banda: menos cuadros, mejor imagen.
+      let config = StreamConfiguration(videoCodec: .raw, resolution: .medium, frameRate: 7)
       guard let camera = try session.addCamera(config: config) else {
         errorMessage = "No se pudo abrir la cámara de los lentes."
         return
@@ -205,8 +206,6 @@ final class Glasses {
   private func streamFailed(_ error: StreamError) {
     if error == .photoCaptureFailed {
       finishPhoto(nil)
-    } else if error == .localNetworkPermissionDenied {
-      errorMessage = "Activa Red local para esta app en Ajustes: el video de los lentes llega por Wi-Fi."
     } else {
       errorMessage = error.localizedDescription
     }
@@ -235,7 +234,7 @@ final class Glasses {
         return
       }
       photoTimeout = Task { [weak self] in
-        try? await Task.sleep(for: .seconds(6))
+        try? await Task.sleep(for: .seconds(12))
         if !Task.isCancelled { self?.finishPhoto(nil) }
       }
     }

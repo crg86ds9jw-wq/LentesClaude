@@ -12,19 +12,17 @@ Necesitas Xcode 26.4 o posterior y un iPhone con iOS 17.2 o posterior.
    `com.example.lentesclaude` por un identificador tuyo.
 3. Conecta el iPhone, elígelo como destino y pulsa **Run**. En el simulador no hay lentes.
 
-La capacidad *Hotspot Configuration*, que usa el video por Wi-Fi, normalmente pide una cuenta de
-pago del Apple Developer Program. Si Xcode rechaza la firma, mira "Sin cuenta de pago".
+Funciona con una cuenta gratuita de Apple (Personal Team). Con ella la app caduca a los 7 días;
+para renovarla, vuelve a pulsar **Run**.
 
 ## Primer uso
 
 1. **Agregar clave de API**: pega tu clave de [platform.claude.com](https://platform.claude.com).
 2. **Vincular lentes**: abre Meta AI, apruebas la app y regresas.
-3. **Encender cámara**, con los lentes puestos. La primera vez pide permiso de cámara en Meta AI
-   y permiso para unirse a la red Wi-Fi de los lentes. Acepta ambos.
+3. **Encender cámara**, con los lentes puestos. La primera vez pide permiso de cámara en Meta AI.
 4. **Preguntar**: habla y espera. Al callarte un segundo y medio, la pregunta se envía sola.
 
-Deja activados los datos móviles: con la cámara encendida, el iPhone se une al Wi-Fi de los
-lentes, que no tiene internet.
+El video llega por Bluetooth, así que la vista previa va lenta y la foto puede tardar unos segundos.
 
 ## Límites
 
@@ -47,15 +45,11 @@ lentes, que no tiene internet.
 | Síntoma | Qué revisar |
 |---|---|
 | No encuentra el micrófono | Lentes puestos y conectados en Ajustes > Bluetooth |
-| La cámara no inicia | Red local activada para la app y Wi-Fi de los lentes aceptado |
-| La cámara funciona, pero Claude no contesta | Datos móviles activados |
+| La cámara no inicia | Lentes puestos y con batería; apaga y enciende la cámara en la app |
+| La cámara funciona, pero Claude no contesta | Conexión a internet del iPhone y clave de API |
 | No se puede vincular | Modo desarrollador activo en Meta AI y conexión a internet |
 
-### Sin cuenta de pago
+### Volver al video por Wi-Fi
 
-Meta tiene una vía alterna por Bluetooth clásico, más lenta. No la he probado con esta app:
-
-1. Quita las dos capacidades de Wi-Fi en **Signing & Capabilities**.
-2. En `LentesClaude-Info.plist`, agrega `external-accessory` a `UIBackgroundModes` y la clave
-   `UISupportedExternalAccessoryProtocols` con el valor `com.meta.ar.wearable`.
-3. En el mismo archivo, borra `NSLocalNetworkUsageDescription` y `NSBonjourServices`.
+Es más rápido, pero exige la cuenta de pago del Apple Developer Program. El commit inicial del
+repositorio tiene esa configuración.
